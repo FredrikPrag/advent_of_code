@@ -18,7 +18,7 @@ For the most part i will just have to get started and see what happens but some 
 
 ### implementation
 
-just going for it made clean code until I started calculating the checksum. With time-pressure and panic-coding got me working, bad lookin, unmaintanable shit code.
+just going for it made clean code until I started calculating the checksum. With time-pressure and panic-coding got me working, bad lookin, unmaintanable code.
 
 ```c
 

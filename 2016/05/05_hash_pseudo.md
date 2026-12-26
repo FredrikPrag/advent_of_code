@@ -1,4 +1,10 @@
-# Day 5 - If bruteforcing is not working, you are not using enough force
+# Day 5 
+
+If bruteforcing is not working, you are not using enough force
+
+or
+
+The noble art of polishing a turd
 
 ## part a
 
@@ -75,9 +81,9 @@ int main(void) {
         goto out;
     }
 
-    strcpy(cmd, part1);  /* cmd now holds part1 */
-    strcat(cmd, string); /* append the data */
-    strcat(cmd, part2);  /* append the rest */
+    strcpy(cmd, part1);  // cmd now holds part1
+    strcat(cmd, string); // append the data
+    strcat(cmd, part2);  // append the rest 
 
     pf = popen(cmd, "r");
 
@@ -166,3 +172,91 @@ until enough answer character found
 ```
 
 I will not do that because its much more fun to go my route of fixing a shitty bruteforce.
+
+## Research (youtube: @core_dumped and book: Operating system concepts, the one with the Dinosaur)
+
+```
+#include <sys/types.h>
+#include <unistd.h>
+
+
+pid_t ppid = getpid(); //gets parent PID
+pid_t fork(void);
+=> returns 0 in the child process
+=> returns the PID of of the child to the parent
+=> returns negative on fail
+```
+
+```c
+pid_t cpid = fork();
+if(cpid == 0){
+    printf("Hello from child");
+}
+else{
+    printf("Hello from parent");
+}
+```
+
+```c
+execv(path, argv); // will start the process after it has become a child
+```
+
+## Part a - new implementation
+
+### Genereal idea
+
+We will split it up into 2 C programs (mayby a third in bash also for locks if needed)
+- One main ramp program in C that calls:
+- A calculator process that will hash away (having many of these processes to utilize all cores and fool queueing)
+
+The cleanest solution will probably be IPC sending messages when a hasher is either done with its intervall or have found a match.
+Its OK because there will not be many messages.
+
+Probably this is to advanced for a one-shot and I should start with ramping and messaging the same structure but finding primes or something. But let's try one-shotting it first.
+
+It would probably be more suitable to keep the hashers as threads, and use a shared memory, with some locks for race conditions. But I will go with this design for learning's sake.
+
+### hasher
+
+The same program as the old slow and working, with some small modifications
+- needs input of starting index and ending index, not as MACROS as in the old, also the string to be hashed
+- needs a way to send 2 different messages: (and wait until msg is handled)
+    - Done, the ramp will kill it
+    - Hash hit, sends the index and the hash
+
+We want to have it wait because otherwise we CAN overflow the ramps buffer.
+
+We might just as well make this a seperate program, a CLI implementation. With the args:
+- ramp-parent pid
+- original string to be hashed
+- starting index
+- number of prompts (ending index)
+- (what is looked for? we can hardcode it)
+
+### ramp
+
+Idea is to keep starting hashers until we have found enough hash-hits. When we have enough hits, let all hashers run through, then handle the results
+
+```
+#define STARTING_INDEX x // So we can test smaller sets for known hits
+#define STOPPING_INDEX x // So we dont make something very stupid, and can test our way there slowly
+#define NUMBER_OF_CHILDREN x // Number of hasher-processes
+#define NUMBER_OF_INDEXES_PER_CHILD x // How many indexes each child should look through
+#define NUMBER_OF_HASH_HITS_WANTED x
+
+initialize a list of hits (index and hash(needs a struct)) (either varray or [#children * (#hashhitswanted + 1)] in size)
+initialize a buffer for messages from children (needs to be as large as max number of children)
+
+Do startup of reading input
+
+whileloop until found enough hits || #children > 0
+    handle_message
+        a function that will look if there are messages to be handled, kill done child or add hash-hit
+    if #children is less than we want && not enough hits
+        spawn child with new indexes
+
+Do cleanup of printing the hits and calculating the answer for the challenge
+    a qsort of the list of hits (structs) with a sorter-function comparing the indexes stored in the structs
+
+
+```
