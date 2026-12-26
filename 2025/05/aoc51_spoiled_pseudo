@@ -1,0 +1,24 @@
+this seems the easiest one.
+
+find if the numbers are in a range....
+output is number of fresh tested items.
+
+split the file into to. for easier handling
+
+------------------
+
+make a set: fresh_food
+
+open file
+use read_range from earlier aoc. read untill EOF
+    make a set with the range. named fresh_range
+    update fresh_food with the fresh_range
+end file
+
+food_to_test_list 
+read next file
+food_to_test_list = readlines()
+make a set from the list. named food_to_test_set
+make a union from food_to_test_set and fresh_food, name it output_set
+
+length of output_set is the result we want

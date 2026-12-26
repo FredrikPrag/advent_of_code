@@ -1,0 +1,32 @@
+Find the maximum power from all battery banks togetgher
+one bank at the time
+
+
+
+---------------
+joltage_list = []
+read in one line at a time
+make the line in to a list of integers
+
+line_sum = 0
+index = 1 //its the starting-point from where the number_finder can only take from the right, furthest to the left is 1.
+forloop: for digit starting in 12(digits) and decreasing by one for each iteraion. last iteration is 1
+    coeff, index = find_number(integer_list_in, index_in, digit_in)
+    line_sum += coeff*10^(digit-1)
+joltage_list.append line_sum
+
+
+
+----------------- all indexes using math, first is 1
+find_number(integer_list_in, index_in, digit_in):
+
+min_index = index_in
+max_index = *NEXT NUMBER MUST FIT* next number is digit-1
+max_index = len(integer_list_in) - (digit_in - 1)
+
+high = 0
+index = min_index
+for i in range(min_index,max_index + 1) ###### +1 because python range-function:
+if number looking at is higher save it and then also save the index
+
+return high, index

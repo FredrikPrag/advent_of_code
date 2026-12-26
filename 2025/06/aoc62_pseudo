@@ -1,0 +1,42 @@
+New plan, make a giga_array.
+We need to control the line_length
+
+
+
+for loop of all OPCODES: A while-loop over the opcode_coutner (character < line_lenght)
+    //initital state we have an opcode we are looking at
+        number1 = nmb[0] = p_giga_array[character]
+        num...
+        number14 = nmb[13] = p_giga_array[character + line_lenght*14]
+
+        opcode = "nmb[14]" = p_giga_array[character + line_lenght*15]
+
+
+        if opcode != ' ': // [character + number_of_rows*line_lenght]
+            //This means we have to start a new count
+            sum += col_sum;
+            col_sum = 0;
+            opcode_counter ++ 
+
+        //Next we find the number to use:
+        number_sum = 0;
+        for i = 0 => i=13: // i: 0=> number_of_rows - 1
+            if nmb[i] != ' ':
+                number_sum *= 10;
+        if number_sum != 0:
+            "Opcode-handle the number_sum:
+                if '+':
+                    col_sum += number_sum
+                elif '*' AND opcode!= ' ':
+                    col_sum = number_sum
+                else:
+                    col_sum *= number_sum
+        character++
+
+
+
+for row: 
+
+            
+
+            

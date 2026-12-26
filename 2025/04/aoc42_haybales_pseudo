@@ -1,0 +1,10 @@
+read file as before
+
+var last_turn = 17      # a variable for how many bales we removed last turn, we initialize it > 0 to get our loop going.
+make outer while loop , while last_turn > 0:
+we already had a result_matrix, we modifiy it so it writes next_turn_matrix. element is 0 if it was 0 or a one that could get moved. 1 if was a bale that couldnt get moved.
+
+in the end of the loop we update the matrix to be next_turn_matrix.
+
+
+

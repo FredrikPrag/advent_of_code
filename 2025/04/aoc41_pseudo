@@ -1,0 +1,33 @@
+we get a grid. we can think of the grid as having an outer frame with "."s.
+
+we have to look trough each haybale and find if it has fewer than 4 haybales in the 8 neighbooring positions.
+
+we count the ones with fewer than 4. That number is output.
+
+----------------
+IDEA
+-------------
+
+we change notation from . and @ to 0 and 1
+
+we read the file, count the number of rows and count the number of columns
+number_of_rows = x
+number_of_columns = x
+
+we create or own matrix, with an outer frame of 0, all inside coords filled with 0
+we use mathematical notation for our matrix. x-y, starts at top
+we make 2 functions:
+    get_val(x, y)
+    set_val(x, y)
+
+we read the file again, line by line and fill in our matrix
+all x-coords to test: 2-#columns
+all y coords to test: 2-#rows
+
+we make an iteration to test all combos of the above.
+for each combo: 
+    while sum < 4 and i <= 8:
+        test neighboorx:
+            sum +=
+        i += 1
+

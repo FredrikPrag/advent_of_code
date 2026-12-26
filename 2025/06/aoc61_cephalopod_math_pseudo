@@ -1,0 +1,35 @@
+I suspect that if we try to save it all as one big array we will run into memory-issues.
+
+one way of solving it would be to read the whole input over for each column, and only saving it one coulmn at a time.
+
+Let's try to flex C capabilities with two big arrays.
+    One multi-dimensional array for the numbers
+    one array for the OP-codes
+
+-----------------------------------------
+//Read the whole input-file just to see the size
+define fp, fpopen etc.
+number_of_columns = 1
+
+actual_space = 0
+actual_number = 1 //we will start each line on a number
+do while c=getchar != NEWLINE:
+    if actual_number: // last char was a number
+        if c is a number:
+            do nothing
+        else: //c is space
+            actual_space = 1
+            actual_number = 0
+    else: // last char was a space
+        if c is a number:
+            number_of_columns += 1
+            actual_space = 0
+            actual_number = 1
+
+
+number_of_lines = 1
+do while c=getchar != OEF:
+    if c = newline:
+        number_of_lines += 1
+
+

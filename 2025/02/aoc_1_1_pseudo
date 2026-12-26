@@ -1,0 +1,138 @@
+We get ranges.
+
+We have to read the ranges
+
+in each range we look at each pattern and look for a repeating pattern.
+
+a number that can be divided in 2 parts and then the two parts are the same, they are a match.
+
+we add up all numbers to get the final number
+
+---------------------------------------
+
+example case:
+
+    11-22 has two invalid IDs, 11 and 22.
+    95-115 has one invalid ID, 99.
+    998-1012 has one invalid ID, 1010.
+    1188511880-1188511890 has one invalid ID, 1188511885.
+    222220-222224 has one invalid ID, 222222.
+    1698522-1698528 contains no invalid IDs.
+    446443-446449 has one invalid ID, 446446.
+    38593856-38593862 has one invalid ID, 38593859.
+    The rest of the ranges contain no invalid IDs.
+
+Adding up all the invalid IDs in this example produces 1227775554
+
+----------------------------------------
+
+first idea is of course to brute-force. But we might do it a little bit smarter even first idea.
+
+1) We take a range and divide it up in parts that have the same number of decimal-bits in it.
+2) We discard ranges that have odd number of decimalbits
+
+----------------------------------------
+
+3) To check if a number is a double, we read it from front and back simultainously, and see that they are the same.
+
+
+----------------------------------------
+
+START MAIN
+
+doubles = empty list
+with open(FILENAME, 'r') as file:
+start an outer loop until the whole file has been read
+
+#read a range and save it as start_value, end_value
+int start_value, int end_value = read_range(file)
+
+int number_of_decibits_start_value = num_decibits(start_value)
+int number_of_decibits_end_value = num_decibits(end_value)
+
+if number_of_decibits_start_value == number_of_decibits_end_value => one range:
+    if number_of_decibits_start_value is even:
+        doubles = range_test(start_value, end_value, doubles)
+elif number_of_decibits_start_value == even:
+    #we now need the end_value
+    end_value = make_a_9999(number_of_decibits_start_value)
+    doubles = range_test(start_value,end_value, doubles)
+elif number_of_decibits_end_value == even:
+    #we now need the start_value
+    start_value = make_a_00001(number_of_decibits_end_value)
+    doubles = range_test(start_value,end_value, doubles)
+else print("someting wrong)
+
+sum = 0
+for dbl in doubles:
+    sum += dbl
+
+print(sum)
+
+END MAIN
+
+----------------------------------------
+
+START read_range(file, keep_going)
+
+start_value = ''
+end_value = ''
+character = ''
+
+#We start by building the start_value
+while character != '-':
+    character = read a character using python
+    start_value.append(character)
+
+#Last character was -, so now we start building the end_value
+while character not in [',','!']:
+    character = read a character using python
+    end_value.append(character)
+
+if character == "!":
+    keep_going = False
+
+return int(start_value), int(end_value), keep_going
+
+END read_range
+
+----------------------------------------
+
+START num_decibits(integer_in)
+
+integer_in = str(integer_in)
+number_of_decibits = len(integer_in)
+
+return number_of_decibits
+
+END num_decibits
+    
+----------------------------------------
+
+START range_test(start_value, end_value, doubles)
+
+####This function can be heavily optimized
+
+list_of_numbers = range(start_value, end_value)
+for number in list_of_numbers:
+    doubles = number_check(number, doubles)
+
+return doubles
+
+END range_test
+
+---------------------------------------
+
+START number_check(number, doubles)
+
+number = str(number)
+half_length = (len(number))/2
+if number(:half_length) == number(half_length:):
+    number = int(number)
+    doubles.append(number)
+
+return doubles
+
+END number_check
+
+----------------------------------------

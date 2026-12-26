@@ -1,0 +1,30 @@
+///////////// part 1 ////////////////
+
+verify linelength and number of rows
+allocate space
+matrix_in: make a char-matrix of input
+matrix_beam: make a char-matrix of beams, same size, fill it with blanks (dots)
+make the first beam in matrix_beam
+
+for row in matrix_beam:
+    for index (char)
+        if index,row is beam:
+            look at matrix_in of index,row: if its a splitter:
+                matrix_beam(row + 1, index -1) AND matrix_beam(row + 1, index +1) = BEAM ('|')
+                matrix_beam(row, index) = SPLITTER ('^')
+        else (no splitter):
+            matrix_beam(row + 1, index) = '.'
+
+count the beams at the last row
+
+
+//////////part 2 //////////////
+
+really same same, but instead of '.' we use 0, and just add numbers going down
+in the end we sum up last row
+
+okay, the char-matrixes don't suffice anymore, I have a ready made uint16matrixprinter, lets gamble its enough!
+
+
+okay, first try gets the case-study right, and the answer part 2: 1952614, too low....... mayby uin16_t isnt high enough
+so... lets make a matrix printer for uint64 too then. bruteforce to bruteforce

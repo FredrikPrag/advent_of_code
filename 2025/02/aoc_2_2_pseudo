@@ -1,0 +1,52 @@
+We get ranges.
+
+We have to read the ranges
+
+in each range we look at each pattern and look for a repeating pattern.
+
+we look for a sequence that is repeating. 123123 is 123 2 times for example
+
+we add up all numbers to get the final number
+
+---------------------------------------
+testcase:
+
+    11-22 still has two invalid IDs, 11 and 22.
+    95-115 now has two invalid IDs, 99 and 111.
+    998-1012 now has two invalid IDs, 999 and 1010.
+    1188511880-1188511890 still has one invalid ID, 1188511885.
+    222220-222224 still has one invalid ID, 222222.
+    1698522-1698528 still contains no invalid IDs.
+    446443-446449 still has one invalid ID, 446446.
+    38593856-38593862 still has one invalid ID, 38593859.
+    565653-565659 now has one invalid ID, 565656.
+    824824821-824824827 now has one invalid ID, 824824824.
+    2121212118-2121212124 now has one invalid ID, 2121212121.
+
+Adding up all the invalid IDs in this example produces 4174379265.
+
+this time no range-splitting, since odd numbers also generate sequences
+----------------------------------------
+
+all easy but the number tester:
+
+find how many decibits the number has = decibits
+
+make a list of posible primes for the number of decibits f.e 1188511885 = 10 = 5*2 => either seq of 5, or seq of 2
+############WHAT TO DO ABOUT 12?????? ##################   we manually test for highest decibits and take it from there.
+
+when we have 5 or 2, we test 5 and then we test 2.
+for testing a 5: seq = number [0:5], number == seq + seq ????
+
+1 = 1*1
+2 = 1*2
+3 = 1*3
+4 = 1*4 2*2        xxxx   xy xy
+5 = 1*5
+6 = 1*6 2*3 3*2    xxxxxx   xy xy xy   xyz xyz
+7 = 1*7 
+8 = 1*8 2*4 4*2    xxxxxxxx xy xy xy xy   xyzv xyzv
+9 = 1*9 3*3        xxxxxxxxx   xyz xyz xyz
+10 = 1*10 2*5 5*2  xxxxxxxxxx   xy xy xy xy xy    xyzvu xyzvu
+
+

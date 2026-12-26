@@ -1,0 +1,23 @@
+Find the maximum power from all battery banks togetgher
+one bank at the time
+
+---------------
+read in one line at a time
+make the line in to a list of integers
+
+forloop one:
+ go through each number except the one to the furtherst right
+ save the biggest number and its index
+ if there are more than one biggest number, save the leftmost
+
+forloop two:
+    start on index one to the right from the last loop
+    save the highest number = decibit2
+
+make them strings and add them toghether
+save them in a list
+
+loop the list
+save as a sum
+
+

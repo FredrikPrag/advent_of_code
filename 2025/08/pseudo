@@ -1,0 +1,117 @@
+we need to find out biggest coord-size, perhaps use the rowcolcunt and tokenize '-', obvious 100k biggest cord.
+
+at first glance this one looks much harder than the last one.
+
+a struct for each junction box:
+    ID
+    x-cord
+    y-cord
+    z-cord
+
+/////////part 1/////////
+
+read through input, decide types.
+malloc array of boxes
+verify array
+input_to_boxes(array, nmb_of_boxes)
+make a sorted array of lengths
+connect all boxes according to smallest first
+
+////////////////we are at a crossroads of design///////////
+
+if it was python we would have access to sets, wich would make the rest much easier
+
+2 ideas: one where all boxes are nodes with pointers to all connected boxes
+or they are not nodes, and we put the box-ids in buckets when they get connected. Then we pour buckets in buckets when we connect boxes.
+
+instinctively I think the buckets are easiest to get right, while nodes have a higher chance of being reusable for part2, as it is a simulation. Also nodes and recursion a lot cooler
+
+decision has been made to start stash-smashing using nodes and not buckets
+
+///////////// buckets //////////
+
+buck_connected_boxes = calloc uint16 tot_connections * 2 // 
+for loop (conn 0 - > tot_connections)
+    id1 = lens_array[conn].ID1
+    id2 = lens_array[conn].ID2
+    if id1 AND id2 not in in buck_connected_boxes:
+        add ID1 and id2 in buck_connected_boxes
+        make a new bucket for id1 and id2
+    else:
+        find all buckets they are in
+            if they are in one bucket only
+                add them to this bucket
+            if they are in two buckets
+                add them to one bucket and empty the other bucket into this one
+go through all the buckets and calculate what is asked for, mayby a qsort again
+
+
+///////////// nodes ////////////////////
+
+append struct box_t with:
+    uint16_t nmb_of_conns
+    box_t **connections_array
+
+ind_buck_con = 0  (has to be signed integer)
+buck_connected_boxes = calloc uint16 tot_connections * 2 // 
+for loop (conn 0 - > tot_connections)
+    id1 = lens_array[conn].ID1
+    id2 = lens_array[conn].ID2
+    id1 add id2 (if more than one, we need to malloc, freeing the malloc has to be done going through all connecteds)
+    id2 add id1  (perhaps as soon as one, malloc, and then realloc whenever more)
+    add both of them to bucket_connected_boxes if they are not there, and ind_buck_con +=1
+
+///////////finding the biggest connections
+The recursion only needs to find all the connected IDs, not how they are connected or anything
+
+
+/// "Global" arrays and variabels, will never be reset
+connected_boxes = {.....}
+varray_nodes_visited_total = {0}
+varray_connection_sizes = {0} //This one is for doin math on in the end
+
+
+/// "Global" arrays that will be reset after each recursion-run
+varray_nodes_visited = {0}
+
+
+/// "Local" arrays and variables, only known for each instance of recursion
+recursion-depth. Starts at 0, and for each recursion increases
+
+
+////////Outer/////
+if in connected_boxes but not in varray_nodes_visited_total: (a while-loop on difference of length)
+    recursion(id = id, rec_depth = 0)
+    connection_size = varray_nodes_visited_len
+    varray_connection_sizes_append(connection_size)
+    for i => len (varray_nodes_visited):
+        varray_nodes_visited_total_append varray_nodes_visited[i] (if they are not there)
+    reset varray_nodes_visited
+
+
+
+/////RECURSION/////
+starts in an ID
+varray_nodes_visited append ID if not already there
+rec_depth += 1
+if rec_depth bigger than MAX, print failure and return.
+go though connections of this id, for all those ids:
+   if id not in varray_nodes_visited:
+        recursion(id = newid, rec_depth = rec_depth)
+return
+
+
+///////////// PART TWO ////////////////
+
+part two seems really easy at first glance. We can reuse alot from part one. However im tired of non varrays, so im going to keep the functions and rewrite the whole main-function just for part2.
+
+The main idea is that we can use the recursion, and keep connecting nodes untill node1 has 999 neighboors. Only look at node1. Lets just do some intermidiate steps to have a little bit easier computation, lets not recurse until we need to.
+
+//////main start///////
+
+Do 999 connections. Add connected to varray vy_connected_boxes //Before 999, impossible for all to be connected
+until length of vy_connected_boxes = 1000:
+    keep connecting boxes
+while neighboors of node1 < 999:
+    keep connecting boxes
+do the math
